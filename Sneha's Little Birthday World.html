@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha's Little Birthday World</title>
+<meta name="claude:search" content="An interactive birthday website for Sneha, told as a little journey in pastel pink and lavender. Tap candles, bloom a flower garden, light up wishing stars, open an envelope and find hidden surprises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff8fbf;--rose:#d9467e;--lav:#b9a2f5;--plum:#4b2a63;--cream:#fff8fc;--gold:#ffd56b;--script:'Dancing Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Quicksand',system-ui,sans-serif;font-weight:600;color:var(--plum);min-height:100vh;overflow-x:hidden;line-height:1.55;background:linear-gradient(160deg,#ffd9ea,#eadcff 55%,#d9e4ff) fixed;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:var(--script);line-height:1.15;color:var(--rose)}
+h1{font-size:clamp(2.6rem,11vw,5rem)}h2{font-size:clamp(2.1rem,8vw,3.2rem)}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#night{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,#4a2f7a,#1d1442 55%,#0e0a26);opacity:0;transition:opacity 1.2s;pointer-events:none}
+body.night #night{opacity:1}
+body.night{color:#f4eaff}body.night h2,body.night h1{color:#ffc2de;text-shadow:0 0 22px #ff8fbf88}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:34px 18px 120px;text-align:center}
+.scene{display:none}
+.scene.on{display:block;animation:enter .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(28px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.sub{margin:8px auto 20px;max-width:34rem}
+.btn{display:inline-block;margin:18px 6px 0;padding:14px 30px;border-radius:99px;color:#fff;font-weight:700;background:linear-gradient(120deg,#e8548f,#9775e8);box-shadow:0 10px 26px #b0559855;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px #b0559877}
+.btn:active{transform:scale(.96)}
+.btn.soft{background:#fff;color:var(--rose)}
+.glass{background:#ffffffa8;border:1px solid #fff;border-radius:24px;padding:22px;box-shadow:0 14px 40px #8a5cae26;color:var(--plum)}
+body.night .glass{background:#fff1f8}
+.hide{display:none!important}
+.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+</style>
+<div id="night"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+
+<style>
+.cake{position:relative;width:250px;height:230px;margin:18px auto 0;animation:rise 1.4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.7)}}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px 18px 10px 10px}
+.tier::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;border-radius:18px 18px 0 0;background:radial-gradient(circle at 12px 16px,#fff 12px,transparent 13px) 0 0/25px 30px,linear-gradient(#fff 55%,transparent 0)}
+.t1{bottom:16px;width:220px;height:76px;background:linear-gradient(#ff9cc8,#f274ad)}
+.t2{bottom:92px;width:160px;height:64px;background:linear-gradient(#cdb8ff,#a98cf0)}
+.plate{position:absolute;bottom:4px;left:0;right:0;height:14px;border-radius:50%;background:#fff;box-shadow:0 8px 18px #7b4a9a44}
+.sprinkle{position:absolute;bottom:42px;left:30px;right:30px;text-align:center;color:#fff;letter-spacing:14px;white-space:nowrap;overflow:hidden}
+.candles{position:absolute;bottom:154px;left:50%;transform:translateX(-50%);display:flex;gap:12px}
+.candle{position:relative;width:26px;height:74px;display:block}
+.candle i{position:absolute;bottom:0;left:9px;width:8px;height:44px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,#ffb4d2 5px 10px)}
+.candle b{position:absolute;bottom:46px;left:6px;width:14px;height:22px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff,#ffd56b 45%,#ff8a3d);box-shadow:0 0 18px 7px #ffd56baa;animation:flick .5s infinite alternate;transform-origin:bottom}
+@keyframes flick{to{transform:scale(.88,1.12) rotate(4deg)}}
+.candle.out b{animation:smoke 1.3s forwards}
+@keyframes smoke{to{opacity:0;transform:translateY(-26px) scale(1.4);background:#bbb;box-shadow:none}}
+</style>
+
+<section class="scene on" id="s0">
+  <p>A tiny magical world, made for exactly one person 🎀</p>
+  <div class="cake" role="img" aria-label="Birthday cake with glowing candles">
+    <div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div><div class="sprinkle">♥✦♥✦♥</div>
+    <div class="candles"><span class="candle"><i></i><b></b></span><span class="candle"><i></i><b></b></span><span class="candle"><i></i><b></b></span></div>
+  </div>
+  <h1>Happy Birthday,<br><span data-name>Sneha</span>!</h1>
+  <p class="sub">⚠️ Warning! An overdose of cuteness has entered the world!</p>
+  <button class="btn" data-next>Open Your Surprise 🎁</button>
+</section>
+
+<section class="scene" id="s1">
+  <h2>Make a Wish 🕯️</h2>
+  <p class="sub">Tap each flame to blow it out. No, you can't wish for a better best friend. You already peaked.</p>
+  <div class="cake" id="wishCake">
+    <div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div><div class="sprinkle">♥✦♥✦♥</div>
+    <div class="candles" id="candles"></div>
+  </div>
+  <p class="sub" id="cakeMsg" aria-live="polite">5 candles left. Deep breath, birthday girl.</p>
+  <button class="btn soft hide" id="relight">Relight them 🔥</button>
+  <button class="btn hide" id="cakeNext" data-next>Wish made ✨</button>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{min-height:140px;perspective:900px}
+.flip span{display:grid;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s}
+.flip em{grid-area:1/1;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:20px;font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ffffffc4;box-shadow:0 10px 26px #8a5cae26}
+.flip em+em{transform:rotateY(180deg);background:linear-gradient(135deg,#ffe0ef,#e6dbff)}
+.flip.open span{transform:rotateY(180deg)}
+</style>
+<section class="scene" id="s2">
+  <h2>Official Birthday Report 😂</h2>
+  <p class="sub">Tap every card. These findings are extremely scientific.</p>
+  <div class="cards" id="cards"></div>
+  <button class="btn hide" id="cardsNext" data-next>I object, but continue 🙄</button>
+</section>
+
+<style>
+.arena{position:relative;height:230px;margin-top:10px}
+.arena .btn{position:absolute;margin:0;white-space:nowrap;transition:left .25s,top .25s,transform .2s}
+#yes{left:6%;top:40px}#no{left:62%;top:40px}
+</style>
+<section class="scene" id="s3">
+  <div class="glass">
+    <h2>Very Serious Question</h2>
+    <p>Do you admit that you are annoying?</p>
+    <div class="arena" id="arena">
+      <button class="btn" id="yes">Yes 😌</button>
+      <button class="btn soft" id="no">No 😤</button>
+    </div>
+    <p id="verdict" aria-live="polite">Choose honestly.</p>
+    <button class="btn hide" id="quizNext" data-next>Okay, now be nice 🌷</button>
+  </div>
+</section>
+
+<style>
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end}
+.flower{height:150px;position:relative}
+.flower svg{width:100%;height:100%;overflow:visible}
+.stem{stroke:#6fbf8b;stroke-width:5;fill:none;stroke-linecap:round}
+.head{transform:scale(.28);transform-origin:50px 50px;transition:transform 1.1s cubic-bezier(.3,1.5,.5,1)}
+.flower.bloom .head{transform:scale(1) rotate(20deg)}
+.flower:not(.bloom){animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+#gardenMsg{min-height:120px;margin-top:14px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+</style>
+<section class="scene" id="s4">
+  <h2>A Little Memory Garden 🌸</h2>
+  <p class="sub">Tap each bud and let it bloom.</p>
+  <div class="garden" id="garden"></div>
+  <div class="glass" id="gardenMsg" aria-live="polite">Six little flowers, six little truths.</div>
+  <button class="btn hide" id="gardenNext" data-next>Take me to the stars 🌙</button>
+</section>
+
+<style>
+.sky{position:relative;height:340px}
+.star{position:absolute;width:56px;height:56px;margin:-28px;font-size:2rem;color:var(--gold);text-shadow:0 0 14px #ffd56b;animation:twinkle 1.8s ease-in-out infinite}
+.star.lit{color:#ff9fce;text-shadow:0 0 20px #ff8fbf;animation:none;transform:scale(1.25)}
+@keyframes twinkle{50%{opacity:.55;transform:scale(.8)}}
+#wishes p{margin:10px 0;padding:12px 16px;border-radius:16px;background:#ffffff1c;border:1px solid #ffffff33;animation:enter 1.2s}
+</style>
+<section class="scene" id="s5">
+  <h2>A Sky Full of Wishes ✨</h2>
+  <p class="sub">Touch the stars. Each one is holding a wish for you.</p>
+  <div class="sky" id="sky"></div>
+  <div id="wishes" aria-live="polite"></div>
+  <button class="btn hide" id="skyNext" data-next>There's a letter for you 💌</button>
+</section>
+
+<style>
+.env{position:relative;display:block;width:min(320px,90%);height:200px;margin:90px auto 20px;perspective:900px}
+.env .back,.env .front,.env .flap,.env .paper{position:absolute;inset:0}
+.env .back{background:#c9a9ef;border-radius:12px}
+.env .paper{inset:14px 18px;background:var(--cream);border-radius:8px;transition:transform .9s .6s;font:700 1.5rem var(--script);padding-top:14px;color:var(--rose)}
+.env .front{z-index:2;border-radius:0 0 12px 12px;background:linear-gradient(160deg,#ffb3d3,#f58cbc);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{z-index:3;height:58%;background:#f9a0c9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s}
+.env .seal{position:absolute;z-index:4;left:50%;top:56%;transform:translate(-50%,-50%);font-size:2.4rem;transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .paper{transform:translateY(-80px)}
+.env.open .seal{opacity:0}
+.letter{text-align:left;font-size:1.04rem}
+.letter p{margin-bottom:14px;animation:enter 1s both}
+.letter .sign{font:700 1.7rem var(--script);color:var(--rose);text-align:right}
+</style>
+<section class="scene" id="s6">
+  <h2>The Letter 💌</h2>
+  <p class="sub" id="envHint">No teasing in this one. Tap the envelope.</p>
+  <button class="env" id="env" aria-label="Open the envelope">
+    <span class="back"></span><span class="paper">For Sneha ♡</span><span class="front"></span><span class="flap"></span><span class="seal">💗</span>
+  </button>
+  <article class="glass letter hide" id="letter"></article>
+  <button class="btn hide" id="letterNext" data-next>Wipe that tear and continue 🥹</button>
+</section>
+
+<style>
+#bigHeart{font-size:8rem;line-height:1;margin:24px;animation:beat 1.2s infinite;filter:drop-shadow(0 0 22px #ff8fbf)}
+@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
+#heartMsg{min-height:110px;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+</style>
+<section class="scene" id="s7">
+  <h2>One Suspicious Heart 👀</h2>
+  <p class="sub">Whatever you do, don't tap it five times.</p>
+  <button id="bigHeart" aria-label="Tap the heart">💗</button>
+  <div class="glass" id="heartMsg" aria-live="polite">It's just a normal heart. Probably.</div>
+  <button class="btn hide" id="heartNext" data-next>The Final Surprise 🌟</button>
+</section>
+
+<style>
+.heartwall{position:relative;width:min(330px,92vw);aspect-ratio:1/.92;margin:10px auto}
+.heartwall span{position:absolute;margin:-12px;font-size:1.3rem;filter:drop-shadow(0 0 9px #ff8fbf);animation:pop .7s both,glow 2s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 2px #ff8fbf)}}
+.heartwall strong{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 2.3rem var(--script);color:#ffc2de}
+.quote{font:700 clamp(1.7rem,6.5vw,2.4rem)/1.35 var(--script);color:#fff;text-shadow:0 0 20px #ff8fbf;margin:24px 0}
+.coupons{display:grid;gap:10px;margin-top:14px}
+.coupons button{padding:14px;border-radius:14px;border:2px dashed var(--rose);background:#fff}
+.coupons button.used{opacity:.75;background:#ffe3f0}
+</style>
+<section class="scene" id="s8">
+  <h2 style="text-wrap:balance">No matter how much I tease you, you'll always be special.</h2>
+  <div class="heartwall" id="heartwall"><strong data-name>Sneha</strong></div>
+  <button class="btn soft" id="oneMore">Wait… is that all? 🤨</button>
+
+  <div class="glass hide" id="prank">
+    <p id="prankText" aria-live="assertive"></p>
+  </div>
+
+  <div class="hide" id="finale">
+    <div class="glass pop">
+      <h2 style="color:#d9467e;text-shadow:none">Your Real Gift 🎟️</h2>
+      <p>Three best-friend coupons. No expiry date. Tap to claim.</p>
+      <div class="coupons">
+        <button data-c="Claimed! One treat, my budget permitting. 🍰">🍰 One treat of your choice, on me</button>
+        <button data-c="Claimed! I will listen. I may even stay awake. 📞">📞 One long rant, zero interruptions</button>
+        <button data-c="Claimed! Screenshot this before I deny it. 👑">👑 One full day where you're always right</button>
+      </div>
+    </div>
+    <p class="quote">“Maybe I tease you a lot, but having you as my friend is one of the sweetest things ever.” 💗</p>
+    <p>Happy Birthday, <span data-name>Sneha</span>. 🎂</p>
+    <button class="btn" id="party">More magic 🎆</button>
+    <button class="btn soft" id="replay">Play it again ↺</button>
+  </div>
+</section>
+</main>
+
+<style>
+#nav{position:fixed;z-index:20;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}
+#nav>*{pointer-events:auto}
+#nav button{width:42px;height:42px;border-radius:50%;background:#ffffffd9;color:var(--plum);box-shadow:0 4px 14px #5a2d7a33}
+#dots{display:flex;gap:5px;padding:9px 12px;border-radius:99px;background:#ffffffd9}
+#dots i{width:7px;height:7px;border-radius:9px;background:#d8c4ea;transition:.4s}
+#dots i.on{width:18px;background:var(--rose)}
+#toast{position:fixed;z-index:40;bottom:72px;left:50%;width:max-content;max-width:calc(100% - 28px);padding:12px 20px;border-radius:18px;background:#fff;color:var(--plum);box-shadow:0 10px 30px #5a2d7a44;text-align:center;transform:translate(-50%,40px);opacity:0;pointer-events:none;visibility:hidden;transition:.55s cubic-bezier(.3,1.4,.5,1)}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+</style>
+<div id="toast" role="status"></div>
+<nav id="nav">
+  <button id="back" aria-label="Previous chapter">‹</button>
+  <div id="dots" aria-hidden="true"></div>
+  <button id="music" aria-label="Turn birthday music on or off" aria-pressed="false">🔈</button>
+</nav>
+
+<script>
+/* ============ PERSONALISE HERE ============ */
+const NAME = "Sneha";
+const SIGNATURE = "Your best friend (and favourite headache)";
+const LETTER = [
+  "Dear Sneha,",
+  "I spend a lot of time teasing you, so today you get the truth. Don't get used to it.",
+  "Having you around makes ordinary days better. You're the person who can turn a boring moment into a ridiculous one, and a bad day into one I can get through.",
+  "Thank you for the laughs that made no sense to anyone else, for listening, and for staying, even when I was being difficult too.",
+  "I hope this year is gentle with you. I hope you get the things you quietly wish for, and that you see yourself the way your friends see you.",
+  "And whenever life feels heavy, please remember: you have me. Annoying, loud, and on your side."
+];
+/* Swap these for real memories and inside jokes */
+const MEMORIES = [
+  "Some of my loudest laughs have your name written on them. 😂",
+  "With you, even doing nothing somehow becomes a story.",
+  "You're the friend I can be completely weird with.",
+  "Silly fights, quick make-ups. That's our speciality.",
+  "You listen to my nonsense. That deserves an award.",
+  "Of all the friends to get stuck with, I'm so glad it's you. 💗"
+];
+const WISHES = [
+  "May your smile find a reason to show up every single day.",
+  "May the dreams you're shy to say out loud come true.",
+  "May you feel as loved as you make people feel.",
+  "May this year bring you calm mornings and happy surprises.",
+  "May you never lose your beautiful, chaotic sparkle.",
+  "And may we still be laughing together many birthdays from now."
+];
+const TEASES = [
+  ["📅 Age update", "You're getting older, but don't worry, your craziness is still young."],
+  ["🙃 Behaviour report", "Sometimes you're annoying... okay, most of the time! 😂"],
+  ["🔍 Replacement search", "I would replace you with someone better, but unfortunately, nobody qualifies."],
+  ["👑 Ego warning", "Don't let this birthday make you too proud. You're still the same crazy person!"]
+];
+/* ========================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const show = (el) => { el.classList.remove("hide"); el.classList.add("pop"); };
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$$("[data-name]").forEach(e => e.textContent = NAME);
+$(".env .paper").textContent = "For " + NAME + " ♡";
+
+/* Particles: floating hearts, stars, bursts */
+const cv = $("#fx"), cx = cv.getContext("2d");
+let W, H, parts = [];
+function size(){ const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+size(); addEventListener("resize", size);
+const pick = a => a[Math.random()*a.length|0];
+const rnd = (a,b) => a + Math.random()*(b-a);
+function ambient(y){ return {x:rnd(0,W), y, vx:rnd(-.2,.2), vy:rnd(-.7,-.25), s:rnd(9,20), t:pick(["♥","♥","✦","✧"]), c:pick(["#ff8fbf","#b9a2f5","#ffd56b","#ffffff"]), life:Infinity}; }
+if (!calm) for (let i=0;i<28;i++) parts.push(ambient(rnd(0,innerHeight)));
+function burst(x, y, n=40){
+  if (calm) return;
+  for (let i=0;i<n;i++){ const a=rnd(0,6.28), v=rnd(2,7);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.12,s:rnd(10,22),t:pick(["♥","✦","●","✿"]),c:pick(["#ff5fa2","#a98cf0","#ffc53d","#ff9cc8","#7fd6c2"]),life:rnd(50,100)}); }
+}
+(function draw(){
+  cx.clearRect(0,0,W,H);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts){
+    p.x += p.vx; p.y += p.vy; if (p.g){ p.vy += p.g; p.vx *= .97; }
+    if (p.life === Infinity){ if (p.y < -20) Object.assign(p, ambient(H+20)); cx.globalAlpha = .7; }
+    else { p.life--; cx.globalAlpha = Math.min(1, p.life/30); }
+    cx.fillStyle = p.c; cx.font = p.s+"px serif"; cx.fillText(p.t, p.x, p.y);
+  }
+  requestAnimationFrame(draw);
+})();
+const burstAt = (el, n) => { const r = el.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, n); };
+
+/* Pop-up messages */
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* Chapters */
+const scenes = $$(".scene");
+let current = 0;
+const HELLO = ["", "That's a lot of fire. Brigade on standby. 🚒", "Lab results are in… 🧪", "Your lawyer is not available.", "Okay, soft mode: ON 🌷", "Shhh… look up.", "Tissues recommended. 🤧", "That heart looks suspicious.", "You made it! 💗"];
+scenes.forEach(() => $("#dots").appendChild(document.createElement("i")));
+function go(n){
+  current = Math.max(0, Math.min(scenes.length-1, n));
+  scenes.forEach((s,i) => s.classList.toggle("on", i === current));
+  $$("#dots i").forEach((d,i) => d.classList.toggle("on", i === current));
+  document.body.classList.toggle("night", current === 5 || current === 8);
+  $("#back").style.visibility = current ? "visible" : "hidden";
+  scrollTo(0,0);
+  if (HELLO[current]) toast(HELLO[current]);
+  if (current === 3) resetNo();
+  if (current === 8) buildHeart();
+}
+$$("[data-next]").forEach(b => b.addEventListener("click", () => { burstAt(b, 30); go(current+1); }));
+$("#back").addEventListener("click", () => go(current-1));
+
+/* 1. Candles */
+const CANDLES = 5;
+function lightCandles(){
+  const box = $("#candles"); box.innerHTML = "";
+  let left = CANDLES;
+  for (let i=0;i<CANDLES;i++){
+    const c = document.createElement("button");
+    c.className = "candle"; c.setAttribute("aria-label", "Blow out candle "+(i+1)); c.innerHTML = "<i></i><b></b>";
+    c.addEventListener("click", () => {
+      if (c.classList.contains("out")) return;
+      c.classList.add("out"); left--;
+      $("#cakeMsg").textContent = left ? left + (left===1 ? " candle left. Don't run out of breath now, grandma. 👵" : " candles left. Keep going!") : "Wish locked in! I hope it comes true… unless it's about replacing me. 🌠";
+      if (!left){ burstAt($("#wishCake"), 90); show($("#cakeNext")); show($("#relight")); }
+    });
+    box.appendChild(c);
+  }
+}
+lightCandles();
+$("#relight").addEventListener("click", () => { lightCandles(); $("#relight").classList.add("hide"); $("#cakeMsg").textContent = "Greedy. A second wish? Fine."; });
+
+/* 2. Teasing cards */
+const opened = new Set();
+TEASES.forEach(([front, back], i) => {
+  const b = document.createElement("button");
+  b.className = "flip"; b.innerHTML = "<span><em></em><em aria-hidden='true'></em></span>";
+  const [a, z] = b.querySelectorAll("em"); a.textContent = front + " · tap"; z.textContent = back;
+  b.addEventListener("click", () => {
+    const open = b.classList.toggle("open");
+    a.setAttribute("aria-hidden", open); z.setAttribute("aria-hidden", !open);
+    opened.add(i); if (opened.size === TEASES.length) show($("#cardsNext"));
+  });
+  $("#cards").appendChild(b);
+});
+
+/* 3. Runaway "No" */
+let dodges = 0;
+const no = $("#no"), arena = $("#arena");
+const EXCUSES = ["Nice try 😂", "That button is shy.", "Error: lie detected.", "Still no? Really?", "Fine. It's now a Yes."];
+function dodge(e){
+  if (dodges >= 4) return;
+  e.preventDefault();
+  no.style.left = rnd(0, arena.clientWidth - no.offsetWidth) + "px";
+  no.style.top = rnd(90, arena.clientHeight - no.offsetHeight) + "px";
+  $("#verdict").textContent = EXCUSES[dodges++];
+  if (dodges === 4){ no.textContent = "Yes 🙃"; $("#verdict").textContent = EXCUSES[4]; }
+}
+no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(e); });
+no.addEventListener("click", e => dodges < 4 ? dodge(e) : confess());
+$("#yes").addEventListener("click", confess);
+function confess(){
+  $("#verdict").textContent = "Confession accepted. Don't worry, you're MY favourite kind of annoying. 💗";
+  burstAt(arena, 60); show($("#quizNext"));
+}
+function resetNo(){ dodges = 0; no.textContent = "No 😤"; no.style.left = ""; no.style.top = ""; }
+
+/* 4. Garden */
+const bloomed = new Set();
+const COLORS = ["#ff8fbf","#b9a2f5","#ffb27a","#ff6f9f","#8fb8ff","#e58be8"];
+MEMORIES.forEach((text, i) => {
+  const b = document.createElement("button");
+  b.className = "flower"; b.style.animationDelay = i*.3+"s"; b.setAttribute("aria-label", "Bloom flower "+(i+1));
+  const petals = [0,60,120,180,240,300].map(a => `<ellipse cx="50" cy="27" rx="14" ry="24" fill="${COLORS[i%6]}" transform="rotate(${a} 50 50)"/>`).join("");
+  b.innerHTML = `<svg viewBox="0 0 100 150"><path class="stem" d="M50 55 Q40 100 50 148"/><path d="M48 112 Q22 92 16 112 Q32 128 48 112" fill="#8fd3a7"/><g class="head">${petals}<circle cx="50" cy="50" r="13" fill="#ffd56b"/></g></svg>`;
+  b.addEventListener("click", () => {
+    b.classList.add("bloom"); bloomed.add(i); burstAt(b, 14);
+    const m = $("#gardenMsg"); m.textContent = text; m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop");
+    if (bloomed.size === MEMORIES.length) show($("#gardenNext"));
+  });
+  $("#garden").appendChild(b);
+});
+
+/* 5. Wishing stars */
+const SPOTS = [[16,18],[62,9],[84,38],[38,40],[20,72],[68,76]];
+let lit = 0;
+WISHES.forEach((text, i) => {
+  const b = document.createElement("button");
+  b.className = "star"; b.textContent = "★"; b.style.left = SPOTS[i%6][0]+"%"; b.style.top = SPOTS[i%6][1]+"%";
+  b.style.animationDelay = i*.25+"s"; b.setAttribute("aria-label", "Open wish "+(i+1));
+  b.addEventListener("click", () => {
+    if (b.classList.contains("lit")) return;
+    b.classList.add("lit"); burstAt(b, 18);
+    const p = document.createElement("p"); p.textContent = "✨ " + text; $("#wishes").prepend(p);
+    if (++lit === WISHES.length) show($("#skyNext"));
+  });
+  $("#sky").appendChild(b);
+});
+
+/* 6. Letter */
+$("#env").addEventListener("click", () => {
+  const env = $("#env"); if (env.classList.contains("open")) return;
+  env.classList.add("open"); $("#envHint").textContent = "Read slowly. 🤍";
+  setTimeout(() => {
+    const box = $("#letter");
+    [...LETTER, "— " + SIGNATURE].forEach((line, i, all) => {
+      const p = document.createElement("p"); p.textContent = line; p.style.animationDelay = i*.7+"s";
+      if (i === all.length-1) p.className = "sign";
+      box.appendChild(p);
+    });
+    env.classList.add("hide"); show(box); show($("#letterNext"));
+  }, calm ? 0 : 1800);
+});
+
+/* 7. Secret heart */
+let taps = 0;
+const SECRETS = ["Hey! That tickles. 🙈", "You never follow instructions, do you?", "Three taps. You're really invested.", "One more and it spills the secret…", "Secret unlocked: I'm proud of you. More than I usually say. 🥹💗"];
+$("#bigHeart").addEventListener("click", () => {
+  const msg = SECRETS[Math.min(taps++, 4)];
+  $("#heartMsg").textContent = msg; burstAt($("#bigHeart"), taps >= 5 ? 110 : 16);
+  if (taps >= 5) show($("#heartNext"));
+});
+
+/* 8. Glowing heart + final surprise */
+let built = false;
+function buildHeart(){
+  if (built) return; built = true;
+  const wall = $("#heartwall"), N = 30;
+  /* trace the heart curve, then space the little hearts evenly along it */
+  const pts = [], len = [0];
+  for (let i=0;i<=400;i++){
+    const t = i/400*Math.PI*2;
+    pts.push([16*Math.sin(t)**3, 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)]);
+    if (i) len.push(len[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+  }
+  for (let i=0;i<N;i++){
+    const [x,y] = pts[len.findIndex(l => l >= i/N*len[400])];
+    const s = document.createElement("span");
+    s.textContent = ["💗","💖","💜"][i%3];
+    s.style.left = 50 + x*2.85 + "%"; s.style.top = 45 - y*2.85 + "%";
+    s.style.animationDelay = i*.07+"s";
+    wall.appendChild(s);
+  }
+}
+let timers = [];
+$("#oneMore").addEventListener("click", () => {
+  $("#oneMore").classList.add("hide"); show($("#prank"));
+  const lines = ["⚠️ Friendship subscription expired.", "Deleting best friend… 37%", "Deleting best friend… 82%", "Deletion failed. You're irreplaceable. 💗"];
+  lines.forEach((l,i) => timers.push(setTimeout(() => {
+    $("#prankText").textContent = l;
+    if (i === lines.length-1){ show($("#finale")); burst(W/2, H/3, 140); $("#finale").scrollIntoView({behavior: calm ? "auto" : "smooth"}); }
+  }, i*1300)));
+});
+$$(".coupons button").forEach(b => b.addEventListener("click", () => {
+  b.textContent = b.dataset.c; b.classList.add("used"); burstAt(b, 25);
+}));
+$("#party").addEventListener("click", () => {
+  for (let i=0;i<5;i++) setTimeout(() => burst(rnd(W*.15,W*.85), rnd(H*.15,H*.55), 55), i*300);
+});
+$("#replay").addEventListener("click", restart);
+function restart(){
+  timers.forEach(clearTimeout); timers = [];
+  lightCandles(); $("#cakeMsg").textContent = "5 candles left. Deep breath, birthday girl.";
+  opened.clear(); $$(".flip").forEach(f => f.classList.remove("open"));
+  bloomed.clear(); $$(".flower").forEach(f => f.classList.remove("bloom")); $("#gardenMsg").textContent = "Six little flowers, six little truths.";
+  lit = 0; $$(".star").forEach(s => s.classList.remove("lit")); $("#wishes").innerHTML = "";
+  $("#env").classList.remove("open","hide"); $("#letter").innerHTML = ""; $("#envHint").textContent = "No teasing in this one. Tap the envelope.";
+  taps = 0; $("#heartMsg").textContent = "It's just a normal heart. Probably.";
+  $("#verdict").textContent = "Choose honestly.";
+  ["#cakeNext","#relight","#cardsNext","#quizNext","#gardenNext","#skyNext","#letter","#letterNext","#heartNext","#prank","#finale"].forEach(s => $(s).classList.add("hide"));
+  $("#oneMore").classList.remove("hide");
+  go(0);
+}
+
+/* Music box: the birthday tune, synthesised so no audio file is needed */
+let audio, playing = false, loop;
+const TUNE = [[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+let voices = [];
+function playTune(){
+  let t = audio.currentTime + .05;
+  voices = TUNE.map(([f,d]) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = "triangle"; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+d*.55);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t+d*.55);
+    t += d*.5; return o;
+  });
+  loop = setTimeout(playTune, (t - audio.currentTime + 2)*1000);
+}
+function setMusic(on){
+  try {
+    if (on){ audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); playTune(); }
+    else { clearTimeout(loop); voices.forEach(o => { try { o.stop(); } catch(e){} }); }
+    playing = on; $("#music").textContent = on ? "🔊" : "🔈"; $("#music").setAttribute("aria-pressed", on);
+  } catch(e){ toast("Music isn't available on this device."); }
+}
+$("#music").addEventListener("click", () => setMusic(!playing));
+$("#s0 [data-next]").addEventListener("click", () => { if (!playing) setMusic(true); });
+
+/* Sparkle wherever she taps */
+addEventListener("pointerdown", e => burst(e.clientX, e.clientY, 5));
+
+window.claude?.hot?.snapshot(() => ({current}));
+const boot = d => go(d?.current || 0);
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
